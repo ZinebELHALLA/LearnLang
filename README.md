@@ -1,119 +1,172 @@
 # LearnLang 📱
 
-LearnLang is a full-stack mobile application designed to help users improve their language skills through interactive lessons, quizzes, and speech recognition. The project combines a modern React Native frontend with a Node.js backend and an administration dashboard for content management.
+LearnLang is a full-stack language learning platform that helps users improve their vocabulary, grammar, spelling, and pronunciation through interactive lessons and AI-assisted speech evaluation.
 
-> **Note:** This project is one of several mobile applications I have developed. Other projects include **VoiceLearn** (native Android/Kotlin version with additional ML integration), **CamApp**, and **PharmaciesFinder**.
+The platform consists of a React Native mobile application, a Node.js/Express backend, a React-based administration dashboard, and a dedicated Python speech recognition service for pronunciation and spelling assessment.
 
-## ✨ Features
+> **Note:** LearnLang is one of several mobile applications I have developed. Other projects include **VoiceLearn** (a native Android implementation built with Kotlin), **CamApp**, and **PharmaciesFinder**.
 
-- User authentication (Login / Register)
-- Interactive language lessons
-- Pronunciation exercises
-- Speech recognition integration
-- Quiz system
-- Learning history tracking
-- User progress management
-- Admin dashboard for managing:
-  - Users
-  - Lessons
-  - Articles
-  - Pronunciation exercises
-  - Quizzes
+---
 
-## 🏗️ Project Architecture
+# Features
+
+- User authentication
+- Language lessons
+- Vocabulary learning
+- Grammar exercises
+- Pronunciation practice
+- Spelling exercises
+- Speech recognition
+- Pronunciation evaluation
+- Learning history
+- User progress tracking
+- Administrator dashboard
+- Content management
+
+---
+
+# Architecture
 
 ```
-LearnLang
-│
-├── LearnLang_Frontend      # React Native mobile application
-├── LearnLang_Backend       # Node.js / Express REST API
-└── Web                     # React Admin Dashboard
+                    React Admin Dashboard
+                            │
+                            │
+                    Node.js + Express API
+                            │
+          ┌─────────────────┴──────────────────┐
+          │                                    │
+          │                                    │
+ React Native Mobile App          Python Speech Service
+                                         │
+                                         │
+                           Google Speech Recognition
 ```
 
-## 🛠️ Tech Stack
+---
 
-### Mobile
+# Tech Stack
+
+## Mobile
+
 - React Native
 - JavaScript
 - React Navigation
-- Context API
 
-### Backend
+## Backend
+
 - Node.js
 - Express.js
-- REST API
+- REST APIs
 
-### Admin Dashboard
+## AI Speech Processing
+
+- Python
+- SpeechRecognition
+- Google Speech Recognition API
+- difflib (SequenceMatcher)
+- JSON communication
+
+## Admin Dashboard
+
 - React
 - Vite
 
-### Other Technologies
-- Speech Recognition
-- Git & GitHub
+## Tools
 
-## 📱 Mobile Application
+- Git
+- GitHub
 
-The mobile application allows users to:
+---
 
-- Create an account
-- Authenticate securely
+# AI-Powered Pronunciation & Spelling Evaluation
+
+One of the core features of LearnLang is its speech evaluation system.
+
+When a user records their voice, the mobile application sends the audio to the Node.js backend, which delegates speech processing to a dedicated Python service.
+
+The Python service:
+
+- Converts speech into text using the **SpeechRecognition** library.
+- Uses **Google Speech Recognition API** for multilingual speech transcription (English, French, and Arabic).
+- Compares the recognized sentence with the expected sentence.
+- Calculates a pronunciation similarity score using Python's **difflib.SequenceMatcher**.
+- Performs word-by-word spelling evaluation.
+- Returns structured JSON results including:
+  - Pronunciation score
+  - Status
+  - Recognized text
+  - Expected text
+  - Error handling
+
+This modular architecture separates AI processing from the application logic, making the system easier to maintain and extend.
+
+---
+
+# Mobile Application
+
+The React Native application allows users to:
+
+- Register and log in
 - Browse language lessons
+- Complete vocabulary and grammar exercises
 - Practice pronunciation
-- Complete quizzes
-- Track their learning progress
-- View learning history
+- Perform spelling exercises
+- Receive pronunciation scores
+- Track learning history
 
-## 💻 Admin Dashboard
+---
+
+# Backend API
+
+The backend is built with **Node.js** and **Express.js** and exposes REST APIs for both the mobile application and the administration dashboard.
+
+Main functionalities include:
+
+- Authentication
+- User management
+- Lesson management
+- Articles
+- Pronunciation exercises
+- Spelling exercises
+- Learning history
+- Statistics
+- AI speech evaluation integration
+
+---
+
+# Administration Dashboard
 
 The web dashboard enables administrators to:
 
 - Manage users
-- Create and edit lessons
-- Publish educational content
-- Manage pronunciation exercises
-- Monitor learning resources
+- Publish articles
+- Create pronunciation exercises
+- Create spelling exercises
+- Manage learning content
+- Monitor platform resources
 
-## 🎯 What I Worked On
+# Other Mobile Projects
 
-This project was developed as a complete full-stack application.
+LearnLang is one of several mobile projects I have developed.
 
-My contributions include:
+Other projects include:
 
-- Mobile application development with React Native
-- Backend API development using Node.js and Express
-- Authentication flow implementation
-- REST API integration
-- UI implementation
-- Navigation structure
-- Database communication
-- Admin dashboard development
-- Project architecture and code organization
+- **VoiceLearn** — Native Android version developed with Kotlin, extending LearnLang with additional Android-specific features.
+- **CamApp** — Android multimedia capture application with advanced camera and gallery management.
+- **PharmaciesFinder** — Mobile and web application for pharmacy geolocation and search.
 
-## 🚀 Skills Demonstrated
+---
 
-- React Native Development
-- JavaScript
-- REST API Integration
-- Authentication
-- Mobile UI Development
-- Full Stack Development
-- Backend Development
-- State Management
-- Git Workflow
-- Clean Code Practices
+# Repository
 
-## 📌 Related Mobile Projects
+If you would like to explore more of my work, feel free to visit my GitHub profile:
 
-Besides LearnLang, I have also developed:
+**GitHub:** https://github.com/ZinebELHALLA
 
-- **VoiceLearn** – Native Android (Kotlin) version of the language learning application with speech recognition and Machine Learning integration.
-- **CamApp** – Multimedia capture application for Android.
-- **PharmaciesFinder** – Mobile and web application for pharmacy geolocation.
+---
 
-## 👩‍💻 Author
+## Author
 
 **Zineb Elhalla**
 
 State Engineer in Computer Science & Emerging Technologies
-
-GitHub: https://github.com/ZinebELHALLA
